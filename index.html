@@ -1176,8 +1176,156 @@ botonInvitacion.addEventListener(
     }
 );
 
-</script>
 
+
+<script>
+
+// ================================================
+// INVITACIÓN DE PAULA ALEJANDRA
+// ================================================
+
+const ENLACE_INVITACION =
+"https://xn--olympusdiseos-skb.my.canva.site/xv-paula-villegas";
+
+
+// ================================================
+// ELEMENTOS DE LA PÁGINA
+// ================================================
+
+const botonComenzar =
+document.getElementById("comenzar");
+
+const botonInvitacion =
+document.getElementById("abrirInvitacion");
+
+const transicion =
+document.getElementById("transicion");
+
+const video =
+document.getElementById("youtube");
+
+
+// ================================================
+// CARGAR API DE YOUTUBE
+// ================================================
+
+let player;
+
+const youtubeAPI =
+document.createElement("script");
+
+youtubeAPI.src =
+"https://www.youtube.com/iframe_api";
+
+document.head.appendChild(youtubeAPI);
+
+
+// ================================================
+// CUANDO YOUTUBE CARGUE
+// ================================================
+
+window.onYouTubeIframeAPIReady = function () {
+
+    player = new YT.Player("youtube", {
+
+        events: {
+
+            onStateChange:
+            detectarFinalVideo
+
+        }
+
+    });
+
+};
+
+
+// ================================================
+// BOTÓN COMENZAR
+// ================================================
+
+botonComenzar.addEventListener(
+"click",
+function () {
+
+    transicion.style.opacity = "1";
+
+    setTimeout(function () {
+
+        document.body.classList.add(
+            "mostrarVideo"
+        );
+
+        transicion.style.opacity = "0";
+
+    }, 1000);
+
+});
+
+
+// ================================================
+// DETECTAR CUANDO TERMINA EL VIDEO
+// ================================================
+
+function detectarFinalVideo(event) {
+
+    /*
+       YouTube utiliza el estado 0
+       para indicar que el video terminó.
+    */
+
+    if (event.data === 0) {
+
+        mostrarInvitacion();
+
+    }
+
+}
+
+
+// ================================================
+// MOSTRAR PANTALLA FINAL
+// ================================================
+
+function mostrarInvitacion() {
+
+    transicion.style.opacity = "1";
+
+    setTimeout(function () {
+
+        document.body.classList.remove(
+            "mostrarVideo"
+        );
+
+        document.body.classList.add(
+            "mostrarFinal"
+        );
+
+        setTimeout(function () {
+
+            transicion.style.opacity = "0";
+
+        }, 900);
+
+    }, 1200);
+
+}
+
+
+// ================================================
+// BOTÓN ABRIR INVITACIÓN
+// ================================================
+
+botonInvitacion.addEventListener(
+"click",
+function () {
+
+    window.location.href =
+    ENLACE_INVITACION;
+
+});
+
+</script>
 
 </body>
 
