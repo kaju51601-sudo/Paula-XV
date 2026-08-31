@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="es">
 
@@ -10,12 +10,11 @@
 
 <title>Paula Alejandra | Mis XV Años</title>
 
-
 <style>
 
-/* =====================================================
-   CONFIGURACIÓN GENERAL
-===================================================== */
+/* ==============================
+   GENERAL
+============================== */
 
 * {
     margin: 0;
@@ -30,14 +29,8 @@ body {
 }
 
 body {
-
     overflow: hidden;
-
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
-
+    font-family: Georgia, "Times New Roman", serif;
     color: white;
 
     background:
@@ -51,9 +44,9 @@ body {
 }
 
 
-/* =====================================================
-   LUCES DEL FONDO
-===================================================== */
+/* ==============================
+   LUCES
+============================== */
 
 body::before {
 
@@ -89,9 +82,9 @@ body::before {
 }
 
 
-/* =====================================================
+/* ==============================
    PORTADA
-===================================================== */
+============================== */
 
 #portada {
 
@@ -114,8 +107,8 @@ body::before {
     z-index: 20;
 
     transition:
-        opacity 1.4s ease,
-        transform 1.4s ease;
+        opacity 1.2s ease,
+        transform 1.2s ease;
 }
 
 
@@ -140,23 +133,24 @@ body::before {
 
         opacity: 0;
 
-        transform:
-            translateY(35px);
+        transform: translateY(35px);
+
     }
 
     to {
 
         opacity: 1;
 
-        transform:
-            translateY(0);
+        transform: translateY(0);
+
     }
+
 }
 
 
-/* =====================================================
+/* ==============================
    INTRO
-===================================================== */
+============================== */
 
 .intro {
 
@@ -170,21 +164,18 @@ body::before {
     text-transform: uppercase;
 
     text-shadow:
-
         0 0 8px white,
-
         0 0 20px #9de9ff;
 }
 
 
-/* =====================================================
+/* ==============================
    NOMBRE
-===================================================== */
+============================== */
 
 .nombre {
 
     font-family:
-
         "Brush Script MT",
         "Segoe Script",
         cursive;
@@ -197,20 +188,16 @@ body::before {
     color: white;
 
     text-shadow:
-
         0 0 10px white,
-
         0 0 25px #d5f8ff,
-
         0 0 45px #94e7ff,
-
         0 0 80px #54c7ff;
 }
 
 
-/* =====================================================
+/* ==============================
    XV
-===================================================== */
+============================== */
 
 .xv {
 
@@ -222,18 +209,15 @@ body::before {
     letter-spacing: 8px;
 
     text-shadow:
-
         0 0 10px white,
-
         0 0 25px #a7ecff,
-
         0 0 45px #69d2ff;
 }
 
 
-/* =====================================================
+/* ==============================
    FRASE
-===================================================== */
+============================== */
 
 .frase {
 
@@ -251,13 +235,11 @@ body::before {
 }
 
 
-/* =====================================================
-   BOTÓN COMENZAR
-===================================================== */
+/* ==============================
+   BOTÓN
+============================== */
 
 .boton {
-
-    position: relative;
 
     margin-top: 40px;
 
@@ -289,7 +271,6 @@ body::before {
     backdrop-filter: blur(10px);
 
     box-shadow:
-
         0 0 20px
         rgba(190,240,255,.6),
 
@@ -297,11 +278,8 @@ body::before {
         rgba(255,255,255,.08);
 
     transition:
-
         transform .4s ease,
-
         background .4s ease,
-
         box-shadow .4s ease;
 }
 
@@ -314,184 +292,14 @@ body::before {
         rgba(255,255,255,.23);
 
     box-shadow:
-
         0 0 35px
         rgba(200,245,255,.9);
 }
 
 
-/* =====================================================
-   COPOS DE NIEVE
-===================================================== */
-
-.copo {
-
-    position: fixed;
-
-    top: -40px;
-
-    color: white;
-
-    pointer-events: none;
-
-    user-select: none;
-
-    z-index: 10;
-
-    text-shadow:
-
-        0 0 8px white,
-
-        0 0 18px #a8eaff,
-
-        0 0 30px #65ceff;
-
-    animation:
-        caer linear infinite;
-}
-
-
-@keyframes caer {
-
-    0% {
-
-        transform:
-            translate3d(0,-50px,0)
-            rotate(0deg);
-
-        opacity: 0;
-    }
-
-    10% {
-
-        opacity: .95;
-    }
-
-    50% {
-
-        transform:
-            translate3d(40px,50vh,0)
-            rotate(180deg);
-    }
-
-    100% {
-
-        transform:
-            translate3d(-40px,110vh,0)
-            rotate(360deg);
-
-        opacity: .1;
-    }
-}
-
-
-/* =====================================================
-   CRISTALES
-===================================================== */
-
-.cristal {
-
-    position: fixed;
-
-    width: 80px;
-
-    height: 125px;
-
-    background:
-
-        linear-gradient(
-            135deg,
-            rgba(255,255,255,.55),
-            rgba(150,235,255,.12),
-            rgba(255,255,255,.35)
-        );
-
-    clip-path:
-
-        polygon(
-            50% 0%,
-            100% 35%,
-            75% 100%,
-            25% 100%,
-            0% 35%
-        );
-
-    opacity: .35;
-
-    filter:
-
-        drop-shadow(
-            0 0 15px
-            rgba(180,240,255,.9)
-        );
-
-    animation:
-        flotar 6s ease-in-out infinite;
-
-    z-index: 6;
-}
-
-
-.cristal1 {
-
-    left: 4%;
-    top: 18%;
-}
-
-
-.cristal2 {
-
-    right: 4%;
-    top: 22%;
-
-    animation-delay: 1.5s;
-}
-
-
-.cristal3 {
-
-    left: 9%;
-    bottom: 10%;
-
-    transform: scale(.65);
-
-    animation-delay: 3s;
-}
-
-
-.cristal4 {
-
-    right: 9%;
-    bottom: 12%;
-
-    transform: scale(.7);
-
-    animation-delay: 2s;
-}
-
-
-@keyframes flotar {
-
-    0%,
-    100% {
-
-        transform:
-            translateY(0)
-            rotate(5deg);
-    }
-
-    50% {
-
-        transform:
-            translateY(-25px)
-            rotate(-5deg);
-    }
-}
-
-
-/* =====================================================
+/* ==============================
    VIDEO
-===================================================== */
+============================== */
 
 #videoEscena {
 
@@ -532,10 +340,8 @@ body::before {
     transform: scale(1.08);
 
     transition:
-
-        opacity 1.5s ease,
-
-        transform 1.5s ease;
+        opacity 1.2s ease,
+        transform 1.2s ease;
 
     z-index: 30;
 }
@@ -548,7 +354,6 @@ body::before {
     top: 5%;
 
     font-family:
-
         "Brush Script MT",
         "Segoe Script",
         cursive;
@@ -557,18 +362,11 @@ body::before {
         clamp(35px, 6vw, 60px);
 
     text-shadow:
-
         0 0 15px white,
-
         0 0 35px #8ee5ff,
-
         0 0 60px #54c7ff;
 }
 
-
-/* =====================================================
-   MARCO DEL VIDEO
-===================================================== */
 
 .marcoVideo {
 
@@ -592,7 +390,6 @@ body::before {
         );
 
     box-shadow:
-
         0 0 25px
         rgba(210,245,255,.95),
 
@@ -615,9 +412,9 @@ body::before {
 }
 
 
-/* =====================================================
-   PANTALLA FINAL
-===================================================== */
+/* ==============================
+   FINAL
+============================== */
 
 #final {
 
@@ -658,10 +455,8 @@ body::before {
     transform: scale(1.08);
 
     transition:
-
-        opacity 1.5s ease,
-
-        transform 1.5s ease;
+        opacity 1.2s ease,
+        transform 1.2s ease;
 
     z-index: 40;
 }
@@ -670,7 +465,6 @@ body::before {
 .magia {
 
     font-family:
-
         "Brush Script MT",
         "Segoe Script",
         cursive;
@@ -681,11 +475,8 @@ body::before {
     line-height: .9;
 
     text-shadow:
-
         0 0 15px white,
-
         0 0 35px #bcefff,
-
         0 0 70px #6bd4ff;
 }
 
@@ -752,9 +543,9 @@ body::before {
 }
 
 
-/* =====================================================
+/* ==============================
    TRANSICIÓN
-===================================================== */
+============================== */
 
 #transicion {
 
@@ -781,21 +572,23 @@ body::before {
         );
 
     transition:
-        opacity 1.2s ease;
+        opacity 1s ease;
 }
 
 
-/* =====================================================
+/* ==============================
    ESTADOS
-===================================================== */
+============================== */
 
 body.mostrarVideo #portada {
 
     opacity: 0;
 
-    transform: scale(.92);
+    visibility: hidden;
 
     pointer-events: none;
+
+    transform: scale(.92);
 }
 
 
@@ -828,8 +621,6 @@ body.mostrarFinal #videoEscena {
     visibility: hidden;
 
     pointer-events: none;
-
-    transform: scale(.92);
 }
 
 
@@ -845,60 +636,42 @@ body.mostrarFinal #final {
 }
 
 
-/* =====================================================
+/* ==============================
    CELULAR
-===================================================== */
+============================== */
 
 @media (max-width: 600px) {
 
     .nombre {
-
         font-size: 72px;
     }
 
     .xv {
-
         font-size: 21px;
-
         letter-spacing: 5px;
     }
 
     .frase {
-
         font-size: 15px;
-
         padding: 0 10px;
     }
 
     .marcoVideo {
-
         width: 96%;
-
         padding: 7px;
-
         border-radius: 18px;
     }
 
     #youtube {
-
         border-radius: 13px;
     }
 
     .tituloVideo {
-
         font-size: 38px;
     }
 
     .magia {
-
         font-size: 65px;
-    }
-
-    .cristal {
-
-        width: 50px;
-
-        height: 80px;
     }
 }
 
@@ -919,39 +692,34 @@ body.mostrarFinal #final {
     <div class="contenido">
 
         <div class="intro">
-
             Una historia mágica está
             a punto de comenzar
-
         </div>
 
 
         <div class="nombre">
-
             Paula<br>
             Alejandra
-
         </div>
 
 
         <div class="xv">
-
             MIS XV AÑOS
-
         </div>
 
 
         <div class="frase">
-
             Una noche de invierno,
             un sueño se hace realidad...
-
         </div>
 
 
+        <!-- BOTÓN DIRECTO -->
+
         <button
             class="boton"
-            id="comenzar">
+            type="button"
+            onclick="comenzarVideo()">
 
             ❄ COMENZAR ❄
 
@@ -970,9 +738,7 @@ body.mostrarFinal #final {
 <section id="videoEscena">
 
     <div class="tituloVideo">
-
         Paula Alejandra
-
     </div>
 
 
@@ -980,13 +746,10 @@ body.mostrarFinal #final {
 
         <iframe
             id="youtube"
-            width="560"
-            height="315"
             src="https://www.youtube.com/embed/JmPtPHn51SY?enablejsapi=1"
             title="Video de Paula Alejandra"
             frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen>
         </iframe>
 
@@ -1005,10 +768,8 @@ body.mostrarFinal #final {
     <div>
 
         <div class="magia">
-
             La magia<br>
             continúa...
-
         </div>
 
 
@@ -1020,7 +781,10 @@ body.mostrarFinal #final {
         </div>
 
 
-        <button id="abrirInvitacion">
+        <button
+            id="abrirInvitacion"
+            type="button"
+            onclick="abrirInvitacion()">
 
             ❄ ABRIR INVITACIÓN ❄
 
@@ -1041,212 +805,164 @@ body.mostrarFinal #final {
 
 
 <!-- =====================================================
-     CRISTALES
-===================================================== -->
-
-<div class="cristal cristal1"></div>
-
-<div class="cristal cristal2"></div>
-
-<div class="cristal cristal3"></div>
-
-<div class="cristal cristal4"></div>
-
-
-
-<!-- =====================================================
      JAVASCRIPT
 ===================================================== -->
 
 <script>
 
 
-// =====================================================
-// ENLACE DE LA INVITACIÓN DE CANVA
-// =====================================================
+/* =====================================================
+   ENLACE CANVA
+===================================================== */
 
 const ENLACE_INVITACION =
-    "https://xn--olympusdiseos-skb.my.canva.site/xv-paula-villegas";
+"https://xn--olympusdiseos-skb.my.canva.site/xv-paula-villegas";
 
 
-// =====================================================
-// ELEMENTOS
-// =====================================================
+/* =====================================================
+   COMENZAR VIDEO
+===================================================== */
 
-const botonComenzar =
-    document.getElementById("comenzar");
+function comenzarVideo() {
 
-const botonInvitacion =
-    document.getElementById("abrirInvitacion");
-
-const transicion =
-    document.getElementById("transicion");
+    const transicion =
+        document.getElementById("transicion");
 
 
-// =====================================================
-// BOTÓN COMENZAR
-// =====================================================
+    // Activar transición
 
-botonComenzar.addEventListener(
-    "click",
-    function () {
-
-        // Mostrar transición de hielo
-
-        transicion.style.opacity = "1";
+    transicion.style.opacity = "1";
 
 
-        // Esperar antes de mostrar el video
+    // Cambiar a pantalla de video
 
-        setTimeout(
-            function () {
+    setTimeout(function() {
 
-                document.body.classList.add(
-                    "mostrarVideo"
-                );
-
-
-                transicion.style.opacity = "0";
-
-            },
-            1000
+        document.body.classList.add(
+            "mostrarVideo"
         );
 
-    }
-);
+        transicion.style.opacity = "0";
+
+    }, 700);
+
+}
 
 
-// =====================================================
-// CARGAR API DE YOUTUBE
-// =====================================================
+/* =====================================================
+   ABRIR INVITACIÓN
+===================================================== */
 
-let player;
+function abrirInvitacion() {
+
+    window.location.href =
+        ENLACE_INVITACION;
+
+}
 
 
-// Crear el script de YouTube
+/* =====================================================
+   YOUTUBE API
+===================================================== */
 
-const youtubeAPI =
+let player = null;
+
+
+/* Cargar API */
+
+const script =
     document.createElement("script");
 
-youtubeAPI.src =
+script.src =
     "https://www.youtube.com/iframe_api";
 
-document.head.appendChild(youtubeAPI);
+document.head.appendChild(script);
 
 
-// =====================================================
-// CUANDO LA API DE YOUTUBE ESTÉ LISTA
-// =====================================================
+/* =====================================================
+   YOUTUBE LISTO
+===================================================== */
 
 window.onYouTubeIframeAPIReady =
-    function () {
+function() {
 
-        player =
-            new YT.Player(
-                "youtube",
-                {
+    player =
+        new YT.Player(
+            "youtube",
+            {
 
-                    events: {
+                events: {
 
-                        onStateChange:
-                            detectarFinalVideo
-
-                    }
+                    onStateChange:
+                        cuandoCambieElVideo
 
                 }
-            );
 
-    };
+            }
+        );
 
-
-// =====================================================
-// DETECTAR FINAL DEL VIDEO
-// =====================================================
-
-function detectarFinalVideo(event) {
+};
 
 
-    // Estado 0 = video terminado
+/* =====================================================
+   CUANDO CAMBIA EL ESTADO
+===================================================== */
+
+function cuandoCambieElVideo(event) {
+
+
+    /*
+       0 = VIDEO TERMINADO
+    */
 
     if (
         event.data ===
         YT.PlayerState.ENDED
     ) {
 
-        mostrarPantallaFinal();
+        mostrarFinal();
 
     }
 
 }
 
 
-// =====================================================
-// MOSTRAR PANTALLA FINAL
-// =====================================================
+/* =====================================================
+   MOSTRAR FINAL
+===================================================== */
 
-function mostrarPantallaFinal() {
+function mostrarFinal() {
 
-
-    // Activar transición
-
-    transicion.style.opacity =
-        "1";
+    const transicion =
+        document.getElementById("transicion");
 
 
-    setTimeout(
-        function () {
+    transicion.style.opacity = "1";
 
 
-            // Ocultar video
-
-            document.body.classList.remove(
-                "mostrarVideo"
-            );
+    setTimeout(function() {
 
 
-            // Mostrar pantalla final
-
-            document.body.classList.add(
-                "mostrarFinal"
-            );
+        document.body.classList.remove(
+            "mostrarVideo"
+        );
 
 
-            // Quitar transición
-
-            setTimeout(
-                function () {
-
-                    transicion.style.opacity =
-                        "0";
-
-                },
-                900
-            );
+        document.body.classList.add(
+            "mostrarFinal"
+        );
 
 
-        },
-        1200
-    );
+        setTimeout(function() {
+
+            transicion.style.opacity = "0";
+
+        }, 800);
+
+
+    }, 1000);
 
 }
-
-
-// =====================================================
-// BOTÓN ABRIR INVITACIÓN
-// =====================================================
-
-botonInvitacion.addEventListener(
-    "click",
-    function () {
-
-
-        // Ir directamente a Canva
-
-        window.location.href =
-            ENLACE_INVITACION;
-
-    }
-);
 
 
 </script>
@@ -1255,4 +971,4 @@ botonInvitacion.addEventListener(
 </body>
 
 </html>
-
+```
