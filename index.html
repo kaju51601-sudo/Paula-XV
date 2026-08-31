@@ -42,11 +42,12 @@ body {
     background:
         radial-gradient(
             circle at 50% 40%,
-            #4d8db8 0%,
-            #214f7b 38%,
-            #102f55 68%,
+            #5b9bc5 0%,
+            #285d8d 40%,
+            #12385f 70%,
             #06152e 100%
         );
+
 }
 
 
@@ -63,6 +64,8 @@ body::before {
     inset: 0;
 
     pointer-events: none;
+
+    z-index: 1;
 
     background:
 
@@ -84,27 +87,144 @@ body::before {
             transparent 25%
         );
 
-    z-index: 1;
 }
 
 
 /* =====================================================
-   NIEVE GLOBAL
+   CAPA DE NIEVE
+   MUY IMPORTANTE:
+   ESTÁ POR ENCIMA DE TODAS LAS ESCENAS
 ===================================================== */
 
-#nieveCanvas {
+#snowLayer {
 
     position: fixed;
 
     inset: 0;
 
-    width: 100vw;
+    width: 100%;
 
-    height: 100vh;
+    height: 100%;
+
+    overflow: hidden;
 
     pointer-events: none;
 
-    z-index: 80;
+    z-index: 250;
+
+}
+
+
+/* =====================================================
+   COPOS
+===================================================== */
+
+.copo {
+
+    position: absolute;
+
+    top: -60px;
+
+    color: white;
+
+    user-select: none;
+
+    pointer-events: none;
+
+    text-shadow:
+        0 0 6px white,
+        0 0 14px #b9efff,
+        0 0 25px #6ed6ff;
+
+    will-change:
+        transform,
+        opacity;
+
+    animation-name: caer;
+
+    animation-timing-function: linear;
+
+    animation-iteration-count: infinite;
+
+}
+
+
+/* =====================================================
+   CAÍDA DE LOS COPOS
+===================================================== */
+
+@keyframes caer {
+
+    0% {
+
+        transform:
+            translate3d(
+                0,
+                -60px,
+                0
+            )
+            rotate(0deg);
+
+        opacity: 0;
+
+    }
+
+    8% {
+
+        opacity: .95;
+
+    }
+
+    25% {
+
+        transform:
+            translate3d(
+                35px,
+                25vh,
+                0
+            )
+            rotate(90deg);
+
+    }
+
+    50% {
+
+        transform:
+            translate3d(
+                -25px,
+                50vh,
+                0
+            )
+            rotate(180deg);
+
+    }
+
+    75% {
+
+        transform:
+            translate3d(
+                40px,
+                75vh,
+                0
+            )
+            rotate(270deg);
+
+    }
+
+    100% {
+
+        transform:
+            translate3d(
+                -30px,
+                115vh,
+                0
+            )
+            rotate(360deg);
+
+        opacity: .15;
+
+    }
+
 }
 
 
@@ -132,11 +252,25 @@ body::before {
 
     z-index: 20;
 
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            #4f91bd 0%,
+            #24577f 42%,
+            #12385f 70%,
+            #06152e 100%
+        );
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: scale(1);
+
     transition:
+        opacity 1.5s ease,
+        transform 1.5s ease;
 
-        opacity 1.3s ease,
-
-        transform 1.3s ease;
 }
 
 
@@ -144,14 +278,15 @@ body::before {
 
     position: relative;
 
-    z-index: 90;
+    z-index: 30;
 
     width: 90%;
 
-    max-width: 800px;
+    max-width: 850px;
 
     animation:
         aparecer 2s ease forwards;
+
 }
 
 
@@ -179,7 +314,7 @@ body::before {
 
 
 /* =====================================================
-   INTRO
+   TEXTO SUPERIOR
 ===================================================== */
 
 .intro {
@@ -187,17 +322,20 @@ body::before {
     margin-bottom: 25px;
 
     font-size:
-        clamp(10px, 1.8vw, 15px);
+        clamp(
+            10px,
+            1.8vw,
+            15px
+        );
 
     letter-spacing: 5px;
 
     text-transform: uppercase;
 
     text-shadow:
-
         0 0 8px white,
-
         0 0 20px #9de9ff;
+
 }
 
 
@@ -208,32 +346,57 @@ body::before {
 .nombre {
 
     font-family:
-
         "Brush Script MT",
         "Segoe Script",
         cursive;
 
     font-size:
-        clamp(70px, 14vw, 135px);
+        clamp(
+            70px,
+            14vw,
+            135px
+        );
 
     line-height: .82;
 
     color: white;
 
     text-shadow:
-
         0 0 10px white,
-
         0 0 25px #d5f8ff,
-
         0 0 45px #94e7ff,
-
         0 0 80px #54c7ff;
+
+    animation:
+        brilloNombre 3.5s
+        ease-in-out
+        infinite
+        alternate;
+
+}
+
+
+@keyframes brilloNombre {
+
+    from {
+
+        filter:
+            brightness(1);
+
+    }
+
+    to {
+
+        filter:
+            brightness(1.25);
+
+    }
+
 }
 
 
 /* =====================================================
-   XV
+   MIS XV
 ===================================================== */
 
 .xv {
@@ -241,17 +404,19 @@ body::before {
     margin-top: 35px;
 
     font-size:
-        clamp(22px, 4vw, 40px);
+        clamp(
+            22px,
+            4vw,
+            40px
+        );
 
     letter-spacing: 8px;
 
     text-shadow:
-
         0 0 10px white,
-
         0 0 25px #a7ecff,
-
         0 0 45px #69d2ff;
+
 }
 
 
@@ -264,14 +429,24 @@ body::before {
     margin-top: 25px;
 
     font-size:
-        clamp(14px, 2vw, 19px);
+        clamp(
+            14px,
+            2vw,
+            19px
+        );
 
     font-style: italic;
 
     line-height: 1.7;
 
     text-shadow:
-        0 0 10px rgba(255,255,255,.8);
+        0 0 10px rgba(
+            255,
+            255,
+            255,
+            .8
+        );
+
 }
 
 
@@ -281,24 +456,31 @@ body::before {
 
 .boton {
 
-    position: relative;
-
-    z-index: 100;
-
     margin-top: 40px;
 
-    padding: 16px 40px;
+    padding:
+        16px 40px;
 
     min-width: 230px;
 
     border:
         1px solid
-        rgba(255,255,255,.9);
+        rgba(
+            255,
+            255,
+            255,
+            .9
+        );
 
     border-radius: 50px;
 
     background:
-        rgba(255,255,255,.14);
+        rgba(
+            255,
+            255,
+            255,
+            .12
+        );
 
     color: white;
 
@@ -315,38 +497,54 @@ body::before {
     backdrop-filter:
         blur(10px);
 
-    -webkit-backdrop-filter:
-        blur(10px);
-
     box-shadow:
 
         0 0 20px
-        rgba(190,240,255,.6),
+        rgba(
+            190,
+            240,
+            255,
+            .6
+        ),
 
         inset 0 0 15px
-        rgba(255,255,255,.08);
+        rgba(
+            255,
+            255,
+            255,
+            .08
+        );
 
     transition:
-
         transform .4s ease,
-
         background .4s ease,
-
         box-shadow .4s ease;
+
 }
 
 
 .boton:hover {
 
-    transform: scale(1.08);
+    transform:
+        scale(1.08);
 
     background:
-        rgba(255,255,255,.25);
+        rgba(
+            255,
+            255,
+            255,
+            .23
+        );
 
     box-shadow:
-
         0 0 35px
-        rgba(200,245,255,.9);
+        rgba(
+            200,
+            245,
+            255,
+            .9
+        );
+
 }
 
 
@@ -386,41 +584,72 @@ body::before {
     filter:
         drop-shadow(
             0 0 15px
-            rgba(180,240,255,.9)
+            rgba(
+                180,
+                240,
+                255,
+                .9
+            )
         );
 
     animation:
-        flotar 6s ease-in-out infinite;
+        flotar 6s
+        ease-in-out
+        infinite;
 
-    z-index: 12;
+    z-index: 8;
 
-    pointer-events: none;
 }
 
 
 .cristal1 {
+
     left: 4%;
+
     top: 18%;
+
 }
+
 
 .cristal2 {
+
     right: 4%;
+
     top: 22%;
-    animation-delay: 1.5s;
+
+    animation-delay:
+        1.5s;
+
 }
+
 
 .cristal3 {
+
     left: 9%;
+
     bottom: 10%;
-    transform: scale(.65);
-    animation-delay: 3s;
+
+    transform:
+        scale(.65);
+
+    animation-delay:
+        3s;
+
 }
 
+
 .cristal4 {
+
     right: 9%;
+
     bottom: 12%;
-    transform: scale(.7);
-    animation-delay: 2s;
+
+    transform:
+        scale(.7);
+
+    animation-delay:
+        2s;
+
 }
 
 
@@ -432,6 +661,7 @@ body::before {
         transform:
             translateY(0)
             rotate(5deg);
+
     }
 
     50% {
@@ -439,12 +669,14 @@ body::before {
         transform:
             translateY(-25px)
             rotate(-5deg);
+
     }
+
 }
 
 
 /* =====================================================
-   VIDEO
+   ESCENA VIDEO
 ===================================================== */
 
 #videoEscena {
@@ -483,25 +715,28 @@ body::before {
 
     pointer-events: none;
 
-    transform: scale(1.08);
+    transform:
+        scale(1.08);
 
     transition:
 
-        opacity 1.3s ease,
-
-        transform 1.3s ease;
+        opacity 1.5s ease,
+        transform 1.5s ease;
 
     z-index: 30;
+
 }
 
+
+/* =====================================================
+   TÍTULO VIDEO
+===================================================== */
 
 .tituloVideo {
 
     position: absolute;
 
     top: 5%;
-
-    z-index: 90;
 
     font-family:
 
@@ -510,23 +745,27 @@ body::before {
         cursive;
 
     font-size:
-        clamp(35px, 6vw, 60px);
+        clamp(
+            35px,
+            6vw,
+            60px
+        );
 
     text-shadow:
-
         0 0 15px white,
-
         0 0 35px #8ee5ff,
-
         0 0 60px #54c7ff;
+
 }
 
+
+/* =====================================================
+   MARCO VIDEO
+===================================================== */
 
 .marcoVideo {
 
     position: relative;
-
-    z-index: 90;
 
     width: 92%;
 
@@ -548,12 +787,27 @@ body::before {
     box-shadow:
 
         0 0 25px
-        rgba(210,245,255,.95),
+        rgba(
+            210,
+            245,
+            255,
+            .95
+        ),
 
         0 0 70px
-        rgba(100,210,255,.6);
+        rgba(
+            100,
+            210,
+            255,
+            .6
+        );
+
 }
 
+
+/* =====================================================
+   IFRAME YOUTUBE
+===================================================== */
 
 #youtube {
 
@@ -561,11 +815,13 @@ body::before {
 
     width: 100%;
 
-    aspect-ratio: 16 / 9;
+    aspect-ratio:
+        16 / 9;
 
     border: none;
 
     border-radius: 18px;
+
 }
 
 
@@ -609,27 +865,22 @@ body::before {
 
     pointer-events: none;
 
-    transform: scale(1.08);
+    transform:
+        scale(1.08);
 
     transition:
 
-        opacity 1.3s ease,
-
-        transform 1.3s ease;
+        opacity 1.5s ease,
+        transform 1.5s ease;
 
     z-index: 40;
+
 }
 
 
-.finalContenido {
-
-    position: relative;
-
-    z-index: 90;
-
-    max-width: 800px;
-}
-
+/* =====================================================
+   TEXTO LA MAGIA CONTINÚA
+===================================================== */
 
 .magia {
 
@@ -640,7 +891,12 @@ body::before {
         cursive;
 
     font-size:
-        clamp(55px, 10vw, 100px);
+
+        clamp(
+            55px,
+            10vw,
+            100px
+        );
 
     line-height: .9;
 
@@ -652,25 +908,6 @@ body::before {
 
         0 0 70px #6bd4ff;
 
-    animation:
-        brilloMagico 3s ease-in-out infinite;
-}
-
-
-@keyframes brilloMagico {
-
-    0%,
-    100% {
-
-        filter:
-            brightness(1);
-    }
-
-    50% {
-
-        filter:
-            brightness(1.35);
-    }
 }
 
 
@@ -679,32 +916,49 @@ body::before {
     margin-top: 30px;
 
     font-size:
-        clamp(15px, 2.5vw, 21px);
+
+        clamp(
+            15px,
+            2.5vw,
+            21px
+        );
 
     font-style: italic;
 
     line-height: 1.6;
+
 }
 
 
+/* =====================================================
+   BOTÓN INVITACIÓN
+===================================================== */
+
 #abrirInvitacion {
-
-    position: relative;
-
-    z-index: 100;
 
     margin-top: 40px;
 
-    padding: 17px 42px;
+    padding:
+        17px 42px;
 
     border-radius: 50px;
 
     border:
         1px solid
-        rgba(255,255,255,.9);
+        rgba(
+            255,
+            255,
+            255,
+            .9
+        );
 
     background:
-        rgba(255,255,255,.16);
+        rgba(
+            255,
+            255,
+            255,
+            .16
+        );
 
     color: white;
 
@@ -720,33 +974,41 @@ body::before {
 
     box-shadow:
         0 0 25px
-        rgba(200,240,255,.7);
+        rgba(
+            200,
+            240,
+            255,
+            .7
+        );
 
     backdrop-filter:
         blur(10px);
 
-    -webkit-backdrop-filter:
-        blur(10px);
-
     transition:
-
         transform .4s ease,
-
         background .4s ease;
+
 }
 
 
 #abrirInvitacion:hover {
 
-    transform: scale(1.08);
+    transform:
+        scale(1.08);
 
     background:
-        rgba(255,255,255,.28);
+        rgba(
+            255,
+            255,
+            255,
+            .28
+        );
+
 }
 
 
 /* =====================================================
-   TRANSICIÓN
+   TRANSICIÓN DE HIELO
 ===================================================== */
 
 #transicion {
@@ -755,7 +1017,7 @@ body::before {
 
     inset: 0;
 
-    z-index: 120;
+    z-index: 300;
 
     pointer-events: none;
 
@@ -775,11 +1037,12 @@ body::before {
 
     transition:
         opacity 1.2s ease;
+
 }
 
 
 /* =====================================================
-   ESTADO VIDEO
+   ESTADO: MOSTRAR VIDEO
 ===================================================== */
 
 body.mostrarVideo #portada {
@@ -790,7 +1053,9 @@ body.mostrarVideo #portada {
 
     pointer-events: none;
 
-    transform: scale(.92);
+    transform:
+        scale(.92);
+
 }
 
 
@@ -802,12 +1067,14 @@ body.mostrarVideo #videoEscena {
 
     pointer-events: auto;
 
-    transform: scale(1);
+    transform:
+        scale(1);
+
 }
 
 
 /* =====================================================
-   ESTADO FINAL
+   ESTADO: MOSTRAR FINAL
 ===================================================== */
 
 body.mostrarFinal #portada {
@@ -816,7 +1083,6 @@ body.mostrarFinal #portada {
 
     visibility: hidden;
 
-    pointer-events: none;
 }
 
 
@@ -828,7 +1094,9 @@ body.mostrarFinal #videoEscena {
 
     pointer-events: none;
 
-    transform: scale(.92);
+    transform:
+        scale(.92);
+
 }
 
 
@@ -840,12 +1108,14 @@ body.mostrarFinal #final {
 
     pointer-events: auto;
 
-    transform: scale(1);
+    transform:
+        scale(1);
+
 }
 
 
 /* =====================================================
-   CELULAR
+   CELULARES
 ===================================================== */
 
 @media (max-width: 600px) {
@@ -853,21 +1123,41 @@ body.mostrarFinal #final {
     .nombre {
 
         font-size: 72px;
+
     }
+
 
     .xv {
 
         font-size: 21px;
 
         letter-spacing: 5px;
+
     }
+
 
     .frase {
 
         font-size: 15px;
 
-        padding: 0 10px;
+        padding:
+            0 10px;
+
     }
+
+
+    .boton {
+
+        margin-top: 30px;
+
+        padding:
+            15px 30px;
+
+        min-width:
+            210px;
+
+    }
+
 
     .marcoVideo {
 
@@ -875,59 +1165,49 @@ body.mostrarFinal #final {
 
         padding: 7px;
 
-        border-radius: 18px;
+        border-radius:
+            18px;
+
     }
+
 
     #youtube {
 
-        border-radius: 13px;
+        border-radius:
+            13px;
+
     }
+
 
     .tituloVideo {
 
+        top: 7%;
+
         font-size: 38px;
+
     }
+
 
     .magia {
 
         font-size: 65px;
+
     }
+
+
+    .subtituloFinal {
+
+        font-size: 15px;
+
+    }
+
 
     .cristal {
 
         width: 50px;
 
         height: 80px;
-    }
-}
 
-
-/* =====================================================
-   PANTALLAS PEQUEÑAS
-===================================================== */
-
-@media (max-height: 650px) {
-
-    .intro {
-
-        margin-bottom: 15px;
-    }
-
-    .xv {
-
-        margin-top: 20px;
-    }
-
-    .frase {
-
-        margin-top: 15px;
-    }
-
-    .boton {
-
-        margin-top: 20px;
-
-        padding: 13px 30px;
     }
 
 }
@@ -938,13 +1218,6 @@ body.mostrarFinal #final {
 
 
 <body>
-
-
-<!-- =====================================================
-     NIEVE GLOBAL
-===================================================== -->
-
-<canvas id="nieveCanvas"></canvas>
 
 
 <!-- =====================================================
@@ -987,9 +1260,8 @@ body.mostrarFinal #final {
 
 
         <button
-            id="comenzar"
             class="boton"
-            type="button">
+            id="comenzar">
 
             ❄ COMENZAR ❄
 
@@ -998,6 +1270,7 @@ body.mostrarFinal #final {
     </div>
 
 </section>
+
 
 
 <!-- =====================================================
@@ -1016,17 +1289,41 @@ body.mostrarFinal #final {
     <div class="marcoVideo">
 
         <iframe
+
             id="youtube"
-            src="https://www.youtube.com/embed/JmPtPHn51SY?enablejsapi=1&rel=0"
+
+            width="560"
+
+            height="315"
+
+            src="https://www.youtube.com/embed/JmPtPHn51SY?enablejsapi=1&rel=0&modestbranding=1&playsinline=1"
+
             title="Video de Paula Alejandra"
+
             frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+
+            allow="
+                accelerometer;
+                autoplay;
+                clipboard-write;
+                encrypted-media;
+                gyroscope;
+                picture-in-picture;
+                web-share
+            "
+
+            referrerpolicy="
+                strict-origin-when-cross-origin
+            "
+
             allowfullscreen>
+
         </iframe>
 
     </div>
 
 </section>
+
 
 
 <!-- =====================================================
@@ -1035,7 +1332,7 @@ body.mostrarFinal #final {
 
 <section id="final">
 
-    <div class="finalContenido">
+    <div>
 
         <div class="magia">
 
@@ -1054,8 +1351,7 @@ body.mostrarFinal #final {
 
 
         <button
-            id="abrirInvitacion"
-            type="button">
+            id="abrirInvitacion">
 
             ❄ ABRIR INVITACIÓN ❄
 
@@ -1065,12 +1361,6 @@ body.mostrarFinal #final {
 
 </section>
 
-
-<!-- =====================================================
-     TRANSICIÓN
-===================================================== -->
-
-<div id="transicion"></div>
 
 
 <!-- =====================================================
@@ -1086,14 +1376,36 @@ body.mostrarFinal #final {
 <div class="cristal cristal4"></div>
 
 
+
+<!-- =====================================================
+     CAPA DE NIEVE
+===================================================== -->
+
+<div id="snowLayer"></div>
+
+
+
+<!-- =====================================================
+     TRANSICIÓN
+===================================================== -->
+
+<div id="transicion"></div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
 <script>
 
+
 /* =====================================================
-   CONFIGURACIÓN
+   💙 ENLACE DE TU INVITACIÓN
 ===================================================== */
 
 const ENLACE_INVITACION =
-"https://xn--olympusdiseos-skb.my.canva.site/xv-paula-villegas";
+    "https://xn--olympusdiseos-skb.my.canva.site/xv-paula-villegas";
 
 
 /* =====================================================
@@ -1101,144 +1413,105 @@ const ENLACE_INVITACION =
 ===================================================== */
 
 const botonComenzar =
-document.getElementById("comenzar");
+    document.getElementById(
+        "comenzar"
+    );
+
 
 const botonInvitacion =
-document.getElementById("abrirInvitacion");
+    document.getElementById(
+        "abrirInvitacion"
+    );
+
 
 const transicion =
-document.getElementById("transicion");
-
-const canvas =
-document.getElementById("nieveCanvas");
-
-const ctx =
-canvas.getContext("2d");
-
-
-/* =====================================================
-   NIEVE
-===================================================== */
-
-let copos = [];
-
-let intensidadNieve = 1;
-
-let nieveIniciada = false;
-
-
-/* =====================================================
-   AJUSTAR CANVAS
-===================================================== */
-
-function ajustarCanvas() {
-
-    const dpr =
-        Math.min(
-            window.devicePixelRatio || 1,
-            2
-        );
-
-    canvas.width =
-        window.innerWidth * dpr;
-
-    canvas.height =
-        window.innerHeight * dpr;
-
-    canvas.style.width =
-        window.innerWidth + "px";
-
-    canvas.style.height =
-        window.innerHeight + "px";
-
-    ctx.setTransform(
-        dpr,
-        0,
-        0,
-        dpr,
-        0,
-        0
+    document.getElementById(
+        "transicion"
     );
-}
+
+
+const snowLayer =
+    document.getElementById(
+        "snowLayer"
+    );
 
 
 /* =====================================================
-   CREAR COPO
+   CREAR COPOS DE NIEVE
 ===================================================== */
 
-function crearCopo() {
-
-    const cristal =
-        Math.random() < 0.12;
-
-    return {
-
-        x:
-            Math.random() *
-            window.innerWidth,
-
-        y:
-            Math.random() *
-            window.innerHeight,
-
-        radio:
-            cristal
-                ? Math.random() * 3 + 2
-                : Math.random() * 2.5 + .7,
-
-        velocidad:
-            cristal
-                ? Math.random() * .8 + .7
-                : Math.random() * 1.2 + .5,
-
-        viento:
-            Math.random() * .8 - .4,
-
-        balanceo:
-            Math.random() * 1.8 + .5,
-
-        fase:
-            Math.random() *
-            Math.PI * 2,
-
-        rotacion:
-            Math.random() *
-            Math.PI * 2,
-
-        rotacionVel:
-            Math.random() * .025 - .0125,
-
-        brillo:
-            Math.random() * .45 + .55,
-
-        cristal:
-            cristal
-    };
-}
+const simbolosNieve = [
+    "❄",
+    "❅",
+    "❆",
+    "✦",
+    "✧"
+];
 
 
-/* =====================================================
-   GENERAR NIEVE
-===================================================== */
+function crearNieve() {
 
-function generarNieve() {
-
-    copos = [];
-
-    const cantidad =
-        window.innerWidth < 600
-            ? 90
-            : 150;
+    snowLayer.innerHTML = "";
 
 
     for (
         let i = 0;
-        i < cantidad;
+        i < 80;
         i++
     ) {
 
-        copos.push(
-            crearCopo()
+        const copo =
+            document.createElement(
+                "div"
+            );
+
+
+        copo.className =
+            "copo";
+
+
+        copo.textContent =
+            simbolosNieve[
+                Math.floor(
+                    Math.random() *
+                    simbolosNieve.length
+                )
+            ];
+
+
+        copo.style.left =
+            Math.random() * 100 + "%";
+
+
+        copo.style.fontSize =
+            (
+                8 +
+                Math.random() * 20
+            ) + "px";
+
+
+        copo.style.animationDuration =
+            (
+                6 +
+                Math.random() * 12
+            ) + "s";
+
+
+        copo.style.animationDelay =
+            (
+                Math.random() * -15
+            ) + "s";
+
+
+        copo.style.opacity =
+            (
+                .45 +
+                Math.random() * .55
+            );
+
+
+        snowLayer.appendChild(
+            copo
         );
 
     }
@@ -1247,141 +1520,213 @@ function generarNieve() {
 
 
 /* =====================================================
-   DIBUJAR COPO
+   INICIAR NIEVE
 ===================================================== */
 
-function dibujarCopo(copo) {
-
-    ctx.save();
-
-    ctx.translate(
-        copo.x,
-        copo.y
-    );
-
-    ctx.rotate(
-        copo.rotacion
-    );
+crearNieve();
 
 
-    if (copo.cristal) {
+/* =====================================================
+   BOTÓN COMENZAR
+===================================================== */
 
-        ctx.strokeStyle =
-            `rgba(255,255,255,${copo.brillo})`;
-
-        ctx.lineWidth = 1;
-
-        ctx.shadowColor =
-            "#a9eaff";
-
-        ctx.shadowBlur = 10;
+botonComenzar.addEventListener(
+    "click",
+    function() {
 
 
-        for (
-            let i = 0;
-            i < 6;
-            i++
-        ) {
-
-            ctx.rotate(
-                Math.PI / 3
-            );
-
-            ctx.beginPath();
-
-            ctx.moveTo(
-                0,
-                -copo.radio * 2
-            );
-
-            ctx.lineTo(
-                0,
-                copo.radio * 2
-            );
-
-            ctx.stroke();
+        transicion.style.opacity =
+            "1";
 
 
-            ctx.beginPath();
-
-            ctx.moveTo(
-                0,
-                -copo.radio
-            );
-
-            ctx.lineTo(
-                copo.radio * .7,
-                -copo.radio * 1.5
-            );
-
-            ctx.stroke();
+        setTimeout(
+            function() {
 
 
-            ctx.beginPath();
-
-            ctx.moveTo(
-                0,
-                copo.radio
-            );
-
-            ctx.lineTo(
-                -copo.radio * .7,
-                copo.radio * 1.5
-            );
-
-            ctx.stroke();
-
-        }
-
-    }
-
-    else {
-
-        ctx.fillStyle =
-            `rgba(255,255,255,${copo.brillo})`;
-
-        ctx.shadowColor =
-            "#c5f3ff";
-
-        ctx.shadowBlur = 7;
+                document.body.classList.add(
+                    "mostrarVideo"
+                );
 
 
-        ctx.beginPath();
+                transicion.style.opacity =
+                    "0";
 
-        ctx.arc(
-            0,
-            0,
-            copo.radio,
-            0,
-            Math.PI * 2
+
+                /*
+                   Intentar reproducir el video
+                   después de que la pantalla
+                   ya sea visible.
+                */
+
+                setTimeout(
+                    function() {
+
+                        if (
+                            player &&
+                            typeof player.playVideo ===
+                            "function"
+                        ) {
+
+                            player.playVideo();
+
+                        }
+
+                    },
+                    900
+                );
+
+
+            },
+            1000
         );
 
-        ctx.fill();
+    }
+);
+
+
+/* =====================================================
+   API DE YOUTUBE
+===================================================== */
+
+let player = null;
+
+
+/* =====================================================
+   CARGAR API
+===================================================== */
+
+const youtubeAPI =
+    document.createElement(
+        "script"
+    );
+
+
+youtubeAPI.src =
+    "https://www.youtube.com/iframe_api";
+
+
+document.head.appendChild(
+    youtubeAPI
+);
+
+
+/* =====================================================
+   YOUTUBE LISTO
+===================================================== */
+
+window.onYouTubeIframeAPIReady =
+function() {
+
+
+    player =
+        new YT.Player(
+            "youtube",
+            {
+
+                events: {
+
+                    onStateChange:
+                        detectarEstadoVideo
+
+                }
+
+            }
+        );
+
+};
+
+
+/* =====================================================
+   DETECTAR FINAL DEL VIDEO
+===================================================== */
+
+function detectarEstadoVideo(
+    event
+) {
+
+
+    /*
+       Estado 0 = VIDEO TERMINADO
+    */
+
+    if (
+        event.data ===
+        YT.PlayerState.ENDED
+    ) {
+
+        mostrarFinal();
 
     }
-
-    ctx.restore();
 
 }
 
 
 /* =====================================================
-   ANIMAR NIEVE
+   MOSTRAR "LA MAGIA CONTINÚA"
 ===================================================== */
 
-function animarNieve() {
+function mostrarFinal() {
 
-    ctx.clearRect(
-        0,
-        0,
-        window.innerWidth,
-        window.innerHeight
+
+    /*
+       Activar brillo de transición
+    */
+
+    transicion.style.opacity =
+        "1";
+
+
+    setTimeout(
+        function() {
+
+
+            document.body.classList.remove(
+                "mostrarVideo"
+            );
+
+
+            document.body.classList.add(
+                "mostrarFinal"
+            );
+
+
+            setTimeout(
+                function() {
+
+                    transicion.style.opacity =
+                        "0";
+
+                },
+                900
+            );
+
+
+        },
+        1200
     );
 
-
-    copos.forEach(
-        function(copo) {
+}
 
 
-            copo.y +=
-                copo.velocidad 
+/* =====================================================
+   BOTÓN ABRIR INVITACIÓN
+===================================================== */
+
+botonInvitacion.addEventListener(
+    "click",
+    function() {
+
+
+        window.location.href =
+            ENLACE_INVITACION;
+
+    }
+);
+
+
+</script>
+
+
+</body>
+
+</html>
