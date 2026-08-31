@@ -4,16 +4,15 @@
 <head>
 
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Paula Alejandra | Mis XV Años</title>
 
 <style>
 
-/* =========================================================
+/* =====================================================
    CONFIGURACIÓN GENERAL
-========================================================= */
+===================================================== */
 
 * {
     margin: 0;
@@ -49,9 +48,9 @@ body {
 }
 
 
-/* =========================================================
-   LUCES DEL FONDO
-========================================================= */
+/* =====================================================
+   FONDO DE LUZ
+===================================================== */
 
 body::before {
 
@@ -84,137 +83,33 @@ body::before {
         );
 
     z-index: 1;
-
 }
 
 
-/* =========================================================
+/* =====================================================
    NIEVE GLOBAL
-   ESTA CAPA ESTÁ SOBRE TODAS LAS ESCENAS
-========================================================= */
+   ESTA CAPA NUNCA CAMBIA DE ESCENA
+===================================================== */
 
-#nieve {
+#nieveCanvas {
 
     position: fixed;
 
     inset: 0;
 
-    width: 100%;
+    width: 100vw;
 
-    height: 100%;
+    height: 100vh;
 
     pointer-events: none;
-
-    overflow: hidden;
 
     z-index: 90;
-
 }
 
 
-/* =========================================================
-   COPOS
-========================================================= */
-
-.copo {
-
-    position: absolute;
-
-    top: -60px;
-
-    color: white;
-
-    line-height: 1;
-
-    user-select: none;
-
-    pointer-events: none;
-
-    will-change:
-        transform,
-        opacity;
-
-    text-shadow:
-
-        0 0 5px white,
-
-        0 0 10px #e4faff,
-
-        0 0 18px #9deaff,
-
-        0 0 30px #59cfff;
-
-    animation-name: caer;
-
-    animation-timing-function: linear;
-
-    animation-iteration-count: infinite;
-
-}
-
-
-/* =========================================================
-   CAÍDA DE NIEVE
-========================================================= */
-
-@keyframes caer {
-
-    0% {
-
-        transform:
-            translate3d(0, -70px, 0)
-            rotate(0deg);
-
-        opacity: 0;
-
-    }
-
-    8% {
-
-        opacity: .95;
-
-    }
-
-    25% {
-
-        transform:
-            translate3d(35px, 25vh, 0)
-            rotate(90deg);
-
-    }
-
-    50% {
-
-        transform:
-            translate3d(-30px, 50vh, 0)
-            rotate(180deg);
-
-    }
-
-    75% {
-
-        transform:
-            translate3d(40px, 75vh, 0)
-            rotate(270deg);
-
-    }
-
-    100% {
-
-        transform:
-            translate3d(-35px, 110vh, 0)
-            rotate(360deg);
-
-        opacity: .15;
-
-    }
-
-}
-
-
-/* =========================================================
+/* =====================================================
    PORTADA
-========================================================= */
+===================================================== */
 
 #portada {
 
@@ -241,13 +136,12 @@ body::before {
         opacity 1.4s ease,
 
         transform 1.4s ease;
-
 }
 
 
-/* =========================================================
-   CONTENIDO PORTADA
-========================================================= */
+/* =====================================================
+   CONTENIDO
+===================================================== */
 
 .contenido {
 
@@ -261,7 +155,6 @@ body::before {
 
     animation:
         aparecer 2s ease forwards;
-
 }
 
 
@@ -288,9 +181,9 @@ body::before {
 }
 
 
-/* =========================================================
+/* =====================================================
    INTRO
-========================================================= */
+===================================================== */
 
 .intro {
 
@@ -308,13 +201,12 @@ body::before {
         0 0 8px white,
 
         0 0 20px #9de9ff;
-
 }
 
 
-/* =========================================================
+/* =====================================================
    NOMBRE
-========================================================= */
+===================================================== */
 
 .nombre {
 
@@ -340,13 +232,12 @@ body::before {
         0 0 45px #94e7ff,
 
         0 0 80px #54c7ff;
-
 }
 
 
-/* =========================================================
+/* =====================================================
    XV
-========================================================= */
+===================================================== */
 
 .xv {
 
@@ -364,13 +255,12 @@ body::before {
         0 0 25px #a7ecff,
 
         0 0 45px #69d2ff;
-
 }
 
 
-/* =========================================================
+/* =====================================================
    FRASE
-========================================================= */
+===================================================== */
 
 .frase {
 
@@ -385,13 +275,12 @@ body::before {
 
     text-shadow:
         0 0 10px rgba(255,255,255,.8);
-
 }
 
 
-/* =========================================================
+/* =====================================================
    BOTÓN COMENZAR
-========================================================= */
+===================================================== */
 
 .boton {
 
@@ -426,9 +315,11 @@ body::before {
 
     cursor: pointer;
 
-    backdrop-filter: blur(10px);
+    backdrop-filter:
+        blur(10px);
 
-    -webkit-backdrop-filter: blur(10px);
+    -webkit-backdrop-filter:
+        blur(10px);
 
     box-shadow:
 
@@ -445,7 +336,6 @@ body::before {
         background .4s ease,
 
         box-shadow .4s ease;
-
 }
 
 
@@ -460,13 +350,12 @@ body::before {
 
         0 0 35px
         rgba(200,245,255,.9);
-
 }
 
 
-/* =========================================================
-   CRISTALES DE HIELO
-========================================================= */
+/* =====================================================
+   CRISTALES
+===================================================== */
 
 .cristal {
 
@@ -510,53 +399,44 @@ body::before {
     z-index: 15;
 
     pointer-events: none;
-
 }
 
 
 .cristal1 {
 
     left: 4%;
-
     top: 18%;
-
 }
 
 
 .cristal2 {
 
     right: 4%;
-
     top: 22%;
 
     animation-delay: 1.5s;
-
 }
 
 
 .cristal3 {
 
     left: 9%;
-
     bottom: 10%;
 
     transform: scale(.65);
 
     animation-delay: 3s;
-
 }
 
 
 .cristal4 {
 
     right: 9%;
-
     bottom: 12%;
 
     transform: scale(.7);
 
     animation-delay: 2s;
-
 }
 
 
@@ -568,7 +448,6 @@ body::before {
         transform:
             translateY(0)
             rotate(5deg);
-
     }
 
     50% {
@@ -576,15 +455,14 @@ body::before {
         transform:
             translateY(-25px)
             rotate(-5deg);
-
     }
 
 }
 
 
-/* =========================================================
+/* =====================================================
    ESCENA DEL VIDEO
-========================================================= */
+===================================================== */
 
 #videoEscena {
 
@@ -631,13 +509,12 @@ body::before {
         transform 1.5s ease;
 
     z-index: 30;
-
 }
 
 
-/* =========================================================
+/* =====================================================
    TÍTULO VIDEO
-========================================================= */
+===================================================== */
 
 .tituloVideo {
 
@@ -663,13 +540,12 @@ body::before {
         0 0 35px #8ee5ff,
 
         0 0 60px #54c7ff;
-
 }
 
 
-/* =========================================================
+/* =====================================================
    MARCO VIDEO
-========================================================= */
+===================================================== */
 
 .marcoVideo {
 
@@ -701,7 +577,6 @@ body::before {
 
         0 0 70px
         rgba(100,210,255,.6);
-
 }
 
 
@@ -716,13 +591,12 @@ body::before {
     border: none;
 
     border-radius: 18px;
-
 }
 
 
-/* =========================================================
+/* =====================================================
    PANTALLA FINAL
-========================================================= */
+===================================================== */
 
 #final {
 
@@ -769,26 +643,24 @@ body::before {
         transform 1.5s ease;
 
     z-index: 40;
-
 }
 
 
-/* =========================================================
+/* =====================================================
    CONTENIDO FINAL
-========================================================= */
+===================================================== */
 
 #final > div {
 
     position: relative;
 
     z-index: 95;
-
 }
 
 
-/* =========================================================
-   MAGIA
-========================================================= */
+/* =====================================================
+   LA MAGIA CONTINÚA
+===================================================== */
 
 .magia {
 
@@ -810,13 +682,8 @@ body::before {
         0 0 35px #bcefff,
 
         0 0 70px #6bd4ff;
-
 }
 
-
-/* =========================================================
-   SUBTÍTULO FINAL
-========================================================= */
 
 .subtituloFinal {
 
@@ -828,13 +695,12 @@ body::before {
     font-style: italic;
 
     line-height: 1.6;
-
 }
 
 
-/* =========================================================
+/* =====================================================
    BOTÓN INVITACIÓN
-========================================================= */
+===================================================== */
 
 #abrirInvitacion {
 
@@ -878,9 +744,10 @@ body::before {
         blur(10px);
 
     transition:
-        transform .4s ease,
-        background .4s ease;
 
+        transform .4s ease,
+
+        background .4s ease;
 }
 
 
@@ -890,13 +757,12 @@ body::before {
 
     background:
         rgba(255,255,255,.28);
-
 }
 
 
-/* =========================================================
-   TRANSICIÓN MÁGICA
-========================================================= */
+/* =====================================================
+   TRANSICIÓN
+===================================================== */
 
 #transicion {
 
@@ -924,13 +790,12 @@ body::before {
 
     transition:
         opacity 1.2s ease;
-
 }
 
 
-/* =========================================================
-   ESTADO: VIDEO
-========================================================= */
+/* =====================================================
+   ESTADO VIDEO
+===================================================== */
 
 body.mostrarVideo #portada {
 
@@ -941,7 +806,6 @@ body.mostrarVideo #portada {
     pointer-events: none;
 
     transform: scale(.92);
-
 }
 
 
@@ -954,13 +818,12 @@ body.mostrarVideo #videoEscena {
     pointer-events: auto;
 
     transform: scale(1);
-
 }
 
 
-/* =========================================================
-   ESTADO: FINAL
-========================================================= */
+/* =====================================================
+   ESTADO FINAL
+===================================================== */
 
 body.mostrarFinal #portada {
 
@@ -969,7 +832,6 @@ body.mostrarFinal #portada {
     visibility: hidden;
 
     pointer-events: none;
-
 }
 
 
@@ -982,7 +844,6 @@ body.mostrarFinal #videoEscena {
     pointer-events: none;
 
     transform: scale(.92);
-
 }
 
 
@@ -995,42 +856,18 @@ body.mostrarFinal #final {
     pointer-events: auto;
 
     transform: scale(1);
-
 }
 
 
-/* =========================================================
-   NIEVE DURANTE VIDEO
-========================================================= */
-
-body.mostrarVideo #nieve {
-
-    z-index: 90;
-
-}
-
-
-/* =========================================================
-   NIEVE MÁS INTENSA EN LA PANTALLA FINAL
-========================================================= */
-
-body.mostrarFinal #nieve {
-
-    z-index: 90;
-
-}
-
-
-/* =========================================================
+/* =====================================================
    CELULAR
-========================================================= */
+===================================================== */
 
 @media (max-width: 600px) {
 
     .nombre {
 
         font-size: 72px;
-
     }
 
     .xv {
@@ -1038,7 +875,6 @@ body.mostrarFinal #nieve {
         font-size: 21px;
 
         letter-spacing: 5px;
-
     }
 
     .frase {
@@ -1046,7 +882,6 @@ body.mostrarFinal #nieve {
         font-size: 15px;
 
         padding: 0 10px;
-
     }
 
     .marcoVideo {
@@ -1056,25 +891,21 @@ body.mostrarFinal #nieve {
         padding: 7px;
 
         border-radius: 18px;
-
     }
 
     #youtube {
 
         border-radius: 13px;
-
     }
 
     .tituloVideo {
 
         font-size: 38px;
-
     }
 
     .magia {
 
         font-size: 65px;
-
     }
 
     .cristal {
@@ -1082,34 +913,30 @@ body.mostrarFinal #nieve {
         width: 50px;
 
         height: 80px;
-
     }
 
 }
 
 
-/* =========================================================
+/* =====================================================
    PANTALLAS BAJAS
-========================================================= */
+===================================================== */
 
 @media (max-height: 650px) {
 
     .intro {
 
         margin-bottom: 15px;
-
     }
 
     .xv {
 
         margin-top: 20px;
-
     }
 
     .frase {
 
         margin-top: 15px;
-
     }
 
     .boton {
@@ -1117,7 +944,6 @@ body.mostrarFinal #nieve {
         margin-top: 20px;
 
         padding: 13px 30px;
-
     }
 
 }
@@ -1131,10 +957,10 @@ body.mostrarFinal #nieve {
 
 
 <!-- =====================================================
-     NIEVE GLOBAL
+     CANVAS DE NIEVE GLOBAL
 ===================================================== -->
 
-<div id="nieve"></div>
+<canvas id="nieveCanvas"></canvas>
 
 
 <!-- =====================================================
@@ -1190,7 +1016,6 @@ body.mostrarFinal #nieve {
 </section>
 
 
-
 <!-- =====================================================
      VIDEO
 ===================================================== -->
@@ -1208,7 +1033,7 @@ body.mostrarFinal #nieve {
 
         <iframe
             id="youtube"
-            src="https://www.youtube.com/embed/JmPtPHn51SY?enablejsapi=1"
+            src="https://www.youtube.com/embed/JmPtPHn51SY?enablejsapi=1&rel=0"
             title="Video de Paula Alejandra"
             frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -1218,7 +1043,6 @@ body.mostrarFinal #nieve {
     </div>
 
 </section>
-
 
 
 <!-- =====================================================
@@ -1258,13 +1082,11 @@ body.mostrarFinal #nieve {
 </section>
 
 
-
 <!-- =====================================================
      TRANSICIÓN
 ===================================================== -->
 
 <div id="transicion"></div>
-
 
 
 <!-- =====================================================
@@ -1280,20 +1102,19 @@ body.mostrarFinal #nieve {
 <div class="cristal cristal4"></div>
 
 
-
 <script>
 
-/* =========================================================
-   CONFIGURACIÓN
-========================================================= */
+/* =====================================================
+   ENLACE DE CANVA
+===================================================== */
 
 const ENLACE_INVITACION =
 "https://xn--olympusdiseos-skb.my.canva.site/xv-paula-villegas";
 
 
-/* =========================================================
+/* =====================================================
    ELEMENTOS
-========================================================= */
+===================================================== */
 
 const botonComenzar =
 document.getElementById("comenzar");
@@ -1304,356 +1125,137 @@ document.getElementById("abrirInvitacion");
 const transicion =
 document.getElementById("transicion");
 
-const contenedorNieve =
-document.getElementById("nieve");
+const canvas =
+document.getElementById("nieveCanvas");
+
+const ctx =
+canvas.getContext("2d");
 
 
-/* =========================================================
-   CREAR COPOS
-========================================================= */
+/* =====================================================
+   SISTEMA DE NIEVE
+===================================================== */
 
-function crearCopos() {
+let copos = [];
 
-    const cantidad = 45;
+let intensidadNieve = 1;
 
-    const simbolos = [
-        "❄",
-        "❅",
-        "❆",
-        "✦",
-        "✧"
-    ];
+let animacionActiva = true;
 
 
-    for (
-        let i = 0;
-        i < cantidad;
-        i++
-    ) {
+/* =====================================================
+   AJUSTAR CANVAS
+===================================================== */
 
-        const copo =
-            document.createElement("div");
+function ajustarCanvas() {
 
-
-        copo.className =
-            "copo";
-
-
-        /* Símbolo */
-
-        copo.textContent =
-            simbolos[
-                Math.floor(
-                    Math.random() *
-                    simbolos.length
-                )
-            ];
-
-
-        /* Posición */
-
-        copo.style.left =
-            Math.random() * 100 + "%";
-
-
-        /* Tamaño */
-
-        const tamano =
-            Math.random() * 18 + 8;
-
-        copo.style.fontSize =
-            tamano + "px";
-
-
-        /* Velocidad */
-
-        const duracion =
-            Math.random() * 9 + 8;
-
-        copo.style.animationDuration =
-            duracion + "s";
-
-
-        /* Inicio escalonado */
-
-        const retraso =
-            Math.random() * 15;
-
-        copo.style.animationDelay =
-            "-" + retraso + "s";
-
-
-        /* Transparencia */
-
-        copo.style.opacity =
-            Math.random() * .6 + .35;
-
-
-        contenedorNieve.appendChild(
-            copo
+    const dpr =
+        Math.min(
+            window.devicePixelRatio || 1,
+            2
         );
 
-    }
-
-}
-
-
-/* Crear nieve */
-
-crearCopos();
-
-
-/* =========================================================
-   COMENZAR
-========================================================= */
-
-botonComenzar.addEventListener(
-    "click",
-    function () {
-
-
-        /* Evitar doble clic */
-
-        botonComenzar.disabled =
-            true;
-
-
-        /* Mostrar brillo */
-
-        transicion.style.opacity =
-            "1";
-
-
-        setTimeout(
-            function () {
-
-
-                /* Mostrar video */
-
-                document.body.classList.add(
-                    "mostrarVideo"
-                );
-
-
-                /* Ocultar transición */
-
-                setTimeout(
-                    function () {
-
-                        transicion.style.opacity =
-                            "0";
-
-                    },
-                    500
-                );
-
-
-            },
-            800
-        );
-
-    }
-);
-
-
-/* =========================================================
-   YOUTUBE API
-========================================================= */
-
-let player = null;
-
-
-/* Crear API */
-
-const youtubeScript =
-document.createElement("script");
-
-youtubeScript.src =
-"https://www.youtube.com/iframe_api";
-
-document.head.appendChild(
-    youtubeScript
-);
-
-
-/* =========================================================
-   YOUTUBE LISTO
-========================================================= */
-
-window.onYouTubeIframeAPIReady =
-function () {
-
-
-    player =
-        new YT.Player(
-            "youtube",
-            {
-
-                events: {
-
-                    onStateChange:
-                        detectarEstadoVideo
-
-                }
-
-            }
-        );
-
-};
-
-
-/* =========================================================
-   DETECTAR FINAL DEL VIDEO
-========================================================= */
-
-function detectarEstadoVideo(event) {
-
-
-    /*
-       Estado 0 =
-       video terminado
-    */
-
-    if (
-        event.data ===
-        YT.PlayerState.ENDED
-    ) {
-
-        mostrarPantallaFinal();
-
-    }
-
-}
-
-
-/* =========================================================
-   PANTALLA FINAL
-========================================================= */
-
-function mostrarPantallaFinal() {
-
-
-    /* =====================================================
-       AUMENTAR NEVADA
-    ===================================================== */
-
-    crearCoposExtra();
-
-
-    /* Transición */
-
-    transicion.style.opacity =
-        "1";
-
-
-    setTimeout(
-        function () {
-
-
-            /* Ocultar video */
-
-            document.body.classList.remove(
-                "mostrarVideo"
-            );
-
-
-            /* Mostrar final */
-
-            document.body.classList.add(
-                "mostrarFinal"
-            );
-
-
-            /* Quitar transición */
-
-            setTimeout(
-                function () {
-
-                    transicion.style.opacity =
-                        "0";
-
-                },
-                900
-            );
-
-
-        },
-        1200
+    canvas.width =
+        window.innerWidth * dpr;
+
+    canvas.height =
+        window.innerHeight * dpr;
+
+    canvas.style.width =
+        window.innerWidth + "px";
+
+    canvas.style.height =
+        window.innerHeight + "px";
+
+    ctx.setTransform(
+        dpr,
+        0,
+        0,
+        dpr,
+        0,
+        0
     );
 
 }
 
 
-/* =========================================================
-   COPOS EXTRA PARA "LA MAGIA CONTINÚA"
-========================================================= */
+/* =====================================================
+   CREAR COPO
+===================================================== */
 
-function crearCoposExtra() {
+function crearCopo(inicioAleatorio = true) {
 
-    const cantidadExtra = 25;
+    const grande =
+        Math.random() < 0.12;
 
-    const simbolos = [
-        "❄",
-        "❅",
-        "❆",
-        "✦"
-    ];
+    return {
 
+        x:
+            Math.random() *
+            window.innerWidth,
+
+        y:
+            inicioAleatorio
+                ? Math.random() *
+                  window.innerHeight
+                : -30,
+
+        radio:
+            grande
+                ? Math.random() * 4 + 3
+                : Math.random() * 2.8 + 1,
+
+        velocidad:
+            grande
+                ? Math.random() * 1.2 + 1.2
+                : Math.random() * 1.5 + .6,
+
+        viento:
+            Math.random() * .8 - .4,
+
+        oscilacion:
+            Math.random() * 2 + 1,
+
+        fase:
+            Math.random() * Math.PI * 2,
+
+        rotacion:
+            Math.random() * Math.PI * 2,
+
+        rotacionVel:
+            Math.random() * .025 - .0125,
+
+        brillo:
+            Math.random() * .45 + .55,
+
+        grande: grande
+
+    };
+
+}
+
+
+/* =====================================================
+   CANTIDAD DE NIEVE
+===================================================== */
+
+function crearNieve() {
+
+    copos = [];
+
+    const cantidadBase =
+        window.innerWidth < 600
+            ? 75
+            : 125;
 
     for (
         let i = 0;
-        i < cantidadExtra;
+        i < cantidadBase;
         i++
     ) {
 
-        const copo =
-            document.createElement("div");
-
-
-        copo.className =
-            "copo";
-
-
-        copo.textContent =
-            simbolos[
-                Math.floor(
-                    Math.random() *
-                    simbolos.length
-                )
-            ];
-
-
-        copo.style.left =
-            Math.random() * 100 + "%";
-
-
-        const tamano =
-            Math.random() * 22 + 10;
-
-        copo.style.fontSize =
-            tamano + "px";
-
-
-        const duracion =
-            Math.random() * 7 + 6;
-
-        copo.style.animationDuration =
-            duracion + "s";
-
-
-        const retraso =
-            Math.random() * 6;
-
-        copo.style.animationDelay =
-            "-" + retraso + "s";
-
-
-        copo.style.opacity =
-            Math.random() * .5 + .5;
-
-
-        contenedorNieve.appendChild(
-            copo
+        copos.push(
+            crearCopo(true)
         );
 
     }
@@ -1661,24 +1263,89 @@ function crearCoposExtra() {
 }
 
 
-/* =========================================================
-   ABRIR INVITACIÓN
-========================================================= */
+/* =====================================================
+   DIBUJAR COPO
+===================================================== */
 
-botonInvitacion.addEventListener(
-    "click",
-    function () {
+function dibujarCopo(copo) {
+
+    ctx.save();
+
+    ctx.translate(
+        copo.x,
+        copo.y
+    );
+
+    ctx.rotate(
+        copo.rotacion
+    );
 
 
-        window.location.href =
-            ENLACE_INVITACION;
+    /*
+       Los copos grandes tienen
+       forma de cristal de nieve.
+    */
 
-    }
-);
+    if (copo.grande) {
 
-</script>
+        ctx.strokeStyle =
+            `rgba(255,255,255,${copo.brillo})`;
+
+        ctx.lineWidth = 1.2;
+
+        ctx.shadowColor =
+            "rgba(170,235,255,.95)";
+
+        ctx.shadowBlur = 12;
 
 
-</body>
+        for (
+            let i = 0;
+            i < 6;
+            i++
+        ) {
 
-</html>
+            ctx.rotate(
+                Math.PI / 3
+            );
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                0,
+                -copo.radio * 2.2
+            );
+
+            ctx.lineTo(
+                0,
+                copo.radio * 2.2
+            );
+
+            ctx.stroke();
+
+
+            /*
+               Pequeñas ramas
+            */
+
+            for (
+                let lado = -1;
+                lado <= 1;
+                lado += 2
+            ) {
+
+                ctx.beginPath();
+
+                ctx.moveTo(
+                    0,
+                    lado * copo.radio
+                );
+
+                ctx.lineTo(
+                    copo.radio * .7,
+                    lado * copo.radio * 1.5
+                );
+
+                ctx.stroke();
+
+        
